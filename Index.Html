@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONU AI AGENT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:#fff;
+ font-family:Arial,sans-serif;padding:18px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.logo{
+ width:75px;height:75px;border-radius:22px;
+ background:linear-gradient(135deg,#00d4ff,#6555ff);
+ display:grid;place-items:center;margin:auto;
+ font-size:30px;font-weight:bold;
+}
+h1{font-size:25px;margin-bottom:5px}
+.sub{color:#9eabc3;font-size:13px}
+.card{
+ background:#121c30;border:1px solid #263652;
+ border-radius:17px;padding:18px;margin:15px 0;
+}
+.status{color:#38e6a5;font-size:13px}
+input{
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #344968;background:#091426;
+ color:white;font-size:16px;margin:12px 0;
+}
+button{
+ border:0;border-radius:10px;padding:13px 16px;
+ background:#246bff;color:white;font-size:15px;
+ font-weight:bold;cursor:pointer;margin:4px;
+}
+button.secondary{background:#263852}
+button.mic{background:#00a987}
+.output{
+ background:#091426;padding:15px;border-radius:10px;
+ min-height:65px;color:#b9d2ff;line-height:1.6;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+ background:#1a2942;padding:16px;border-radius:12px;
+ text-align:center;color:#dce8ff;font-size:14px;
+}
+.tile span{display:block;font-size:24px;margin-bottom:8px}
+footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="logo">S</div>
+ <h1>SONU AI AGENT</h1>
+ <div class="sub">Your Personal Hindi AI Assistant</div>
+ <p class="status">● V1 DEMO READY</p>
+</header>
+
+<div class="card">
+ <h3>🤖 आपका AI असिस्टेंट</h3>
+ <p class="sub">नीचे कमांड लिखें या माइक दबाकर बोलें।</p>
+ <input id="command" placeholder="जैसे: YouTube पर गाना खोजो">
+ <button onclick="runCommand()">कमांड चलाओ</button>
+ <button class="mic" onclick="listen()">🎤 बोलकर बताओ</button>
+ <div class="output" id="result">नमस्ते! मैं SONU AI AGENT हूँ। आपकी क्या मदद करूँ?</div>
+</div>
+
+<div class="card">
+ <h3>⚡ Quick Commands</h3>
+ <div class="grid">
+  <div class="tile" onclick="quick('YouTube खोलो')"><span>▶️</span>YouTube</div>
+  <div class="tile" onclick="quick('समय बताओ')"><span>🕒</span>समय</div>
+  <div class="tile" onclick="quick('आज की तारीख बताओ')"><span>📅</span>तारीख</div>
+  <div class="tile" onclick="quick('नमस्ते')"><span>💬</span>बातचीत</div>
+ </div>
+</div>
+
+<div class="card">
+ <h3>🎬 YouTube Tools</h3>
+ <button onclick="quick('YouTube वीडियो के लिए टाइटल बनाओ')">Title Generator</button>
+ <button onclick="quick('Shorts वीडियो की स्क्रिप्ट बनाओ')">Shorts Script</button>
+ <button onclick="quick('YouTube Studio खोलो')">YouTube Studio</button>
+ <p class="sub">ये शुरुआती डेमो बटन हैं। असली YouTube अपलोड सुविधा बाद में जोड़ी जाएगी।</p>
+</div>
+
+<footer>SONU AI AGENT V1 • Made with ❤️</footer>
+</div>
+
+<script>
+function show(message){
+ document.getElementById("result").innerText=message;
+}
+function quick(command){
+ document.getElementById("command").value=command;
+ runCommand();
+}
+function runCommand(){
+ const c=document.getElementById("command").value.toLowerCase().trim();
+ if(!c){show("कृपया पहले कोई कमांड लिखें।");return;}
+
+ if(c.includes("समय")){
+  show("अभी समय है: "+new Date().toLocaleTimeString("hi-IN"));
+ }
+ else if(c.includes("तारीख")){
+  show("आज की तारीख: "+new Date().toLocaleDateString("hi-IN"));
+ }
+ else if(c.includes("youtube") || c.includes("यूट्यूब")){
+  show("YouTube खोलने के लिए नीचे बटन दबाएँ।");
+  addOpenButton("https://www.youtube.com");
+ }
+ else if(c.includes("नमस्ते") || c.includes("हेलो")){
+  show("नमस्ते भाई! मैं आपका SONU AI AGENT हूँ। ❤️");
+ }
+ else if(c.includes("टाइटल")){
+  show("डेमो: अपने वीडियो का विषय लिखें। आगे AI से टाइटल बनवाने की सुविधा जोड़ेंगे।");
+ }
+ else if(c.includes("स्क्रिप्ट")){
+  show("डेमो: अपनी वीडियो की कहानी बताइए। आगे AI Script Generator जोड़ेंगे।");
+ }
+ else{
+  show("यह कमांड अभी V1 में उपलब्ध नहीं है। हम आगे इसमें नए फीचर जोड़ेंगे।");
+ }
+}
+function addOpenButton(url){
+ const old=document.getElementById("openLink");
+ if(old)old.remove();
+ const b=document.createElement("button");
+ b.id="openLink";b.innerText="YouTube खोलें";
+ b.onclick=()=>window.open(url,"_blank");
+ document.getElementById("result").appendChild(document.createElement("br"));
+ document.getElementById("result").appendChild(b);
+}
+function listen(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  show("आपके ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है। Chrome में कोशिश करें।");
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.onresult=(event)=>{
+  document.getElementById("command").value=event.results[0][0].transcript;
+  runCommand();
+ };
+ recognition.onerror=()=>show("माइक की अनुमति दें और दोबारा कोशिश करें।");
+ recognition.start();
+}
+</script>
+</body>
+</html>
